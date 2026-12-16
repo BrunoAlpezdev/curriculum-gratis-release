@@ -316,6 +316,7 @@ export function BarraAcciones({ modo }: BarraAccionesProps) {
     ...(modo === "cv"
       ? [{ icono: <EnvelopeIcon size={16} />, etiqueta: "Enviar CV por correo", onClick: abrirEnviar }]
       : []),
+    { icono: ICONO_TEMA[tema], etiqueta: `Tema: ${ETIQUETA_TEMA[tema].toLowerCase()}`, onClick: () => setTema(CICLO_TEMA[tema]) },
   ]
 
   return (
@@ -331,7 +332,7 @@ export function BarraAcciones({ modo }: BarraAccionesProps) {
         <Text
           as="h1"
           variant="strong"
-          className="truncate font-display text-base font-bold tracking-tight cursor-default select-none"
+          className="truncate max-[359px]:sr-only font-display text-base font-bold tracking-tight cursor-default select-none"
           onClick={handleTapTitulo}
         >
           <span className="md:hidden">CV Gratis</span>
@@ -358,6 +359,7 @@ export function BarraAcciones({ modo }: BarraAccionesProps) {
         <Button
           variant="ghost"
           size="icon"
+          className="hidden md:inline-flex"
           onClick={() => setTema(CICLO_TEMA[tema])}
           title={ETIQUETA_TEMA[tema]}
         >
@@ -418,15 +420,14 @@ export function BarraAcciones({ modo }: BarraAccionesProps) {
           />
         </div>
 
-        <Button size="sm" className="whitespace-nowrap" onClick={descargar} disabled={descargando}>
+        <Button size="sm" className="whitespace-nowrap" onClick={descargar} disabled={descargando} aria-label="Descargar PDF">
           {descargando ? (
             <SpinnerIcon size={16} className="animate-spin" />
           ) : (
             <DownloadSimpleIcon size={16} />
           )}
-          <span className="hidden min-[360px]:inline">
-            {descargando ? "Descargando..." : "Descargar PDF"}
-          </span>
+          <span className="md:hidden">PDF</span>
+          <span className="hidden md:inline">{descargando ? "Descargando..." : "Descargar PDF"}</span>
         </Button>
       </div>
       <DialogEjemploCv abierto={ejemploAbierto} onCerrar={() => setEjemploAbierto(false)} />
