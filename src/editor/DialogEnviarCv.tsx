@@ -76,12 +76,12 @@ function ContenidoEnviarCv({ datos, personalizacion, onCerrar }: Omit<Props, "ab
 
   return (
     <Surface
-      variant="panel"
-      className="w-full border-0 shadow-2xl md:max-w-md"
+      variant="dialogo"
+      className="md:max-w-md"
     >
         <div className="flex items-start justify-between gap-3 border-b border-border-subtle px-4 py-3">
           <div>
-            <Text as="h2" variant="strong" className="text-base font-extrabold">
+            <Text as="h2" variant="cardTitle">
               Enviar CV por correo
             </Text>
             <Text variant="caption" className="mt-1 leading-relaxed">

@@ -32,11 +32,11 @@ export function DialogoConfirmar({
   return (
     <DialogoModal abierto={abierto} onCerrar={onCerrar} ariaLabel={titulo}>
       <Surface
-        variant="panel"
-        className="w-full border-0 shadow-2xl md:max-w-md"
+        variant="dialogo"
+        className="md:max-w-md"
       >
-        <div className="flex flex-col gap-2 p-5">
-          <Text as="h2" variant="strong" className="text-base font-extrabold">
+        <div className="flex flex-col gap-2 p-5 pb-[calc(1.25rem+env(safe-area-inset-bottom))]">
+          <Text as="h2" variant="cardTitle">
             {titulo}
           </Text>
           {descripcion && (
@@ -44,15 +44,15 @@ export function DialogoConfirmar({
               {descripcion}
             </Text>
           )}
-          <div className="mt-3 flex justify-end gap-2">
-            <Button type="button" variant="secondary" size="sm" onClick={onCerrar}>
+          <div className="mt-4 flex justify-end gap-2 *:flex-1 md:*:flex-none">
+            <Button type="button" variant="secondary" size="md" onClick={onCerrar}>
               {variante === "aviso" ? "Entendido" : "Cancelar"}
             </Button>
             {variante !== "aviso" && (
               <Button
                 type="button"
                 variant={variante === "peligro" ? "danger" : "primary"}
-                size="sm"
+                size="md"
                 onClick={() => {
                   onConfirmar?.()
                 }}
@@ -127,10 +127,10 @@ function FormularioNombrar({
   }
 
   return (
-    <Surface variant="panel" className="w-full border-0 shadow-2xl md:max-w-md">
-      <form onSubmit={enviar} className="flex flex-col gap-4 p-5">
+    <Surface variant="dialogo" className="md:max-w-md">
+      <form onSubmit={enviar} className="flex flex-col gap-4 p-5 pb-[calc(1.25rem+env(safe-area-inset-bottom))]">
         <div className="flex flex-col gap-1">
-          <Text as="h2" variant="strong" className="text-base font-extrabold">
+          <Text as="h2" variant="cardTitle">
             {titulo}
           </Text>
           <Text variant="small" className="text-text-muted">
@@ -143,11 +143,11 @@ function FormularioNombrar({
           onChange={(e) => setNombre(e.target.value)}
           autoFocus
         />
-        <div className="flex justify-end gap-2">
-          <Button type="button" variant="secondary" size="sm" onClick={onCerrar}>
+        <div className="flex justify-end gap-2 *:flex-1 md:*:flex-none">
+          <Button type="button" variant="secondary" size="md" onClick={onCerrar}>
             Cancelar
           </Button>
-          <Button type="submit" size="sm">
+          <Button type="submit" size="md">
             {textoConfirmar}
           </Button>
         </div>

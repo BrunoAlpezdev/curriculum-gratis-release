@@ -25,7 +25,7 @@ export function Select({
       <select
         id={selectId}
         className={cn(
-          "h-11 border border-border-subtle bg-panel px-3 text-base text-text-main transition-colors focus:border-action-primary focus:ring-1 focus:ring-action-primary focus:outline-none",
+          "h-12 rounded-xl border border-border-strong/60 bg-panel px-3 text-base text-text-main transition-[border-color,box-shadow] focus:border-action-primary focus:ring-3 focus:ring-action-primary/20 focus:outline-none",
           className,
         )}
         {...props}

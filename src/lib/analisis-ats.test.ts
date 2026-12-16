@@ -95,4 +95,11 @@ describe("analizar", () => {
     expect(palabras).not.toContain("2024") // numero suelto
     expect(palabras).toContain("kubernetes") // keyword real si sobrevive
   })
+
+  it("reconoce la ultima palabra de una frase, sin el punto ni el guion", () => {
+    const datos = cvCon({ habilidades: ["Grúa horquilla", "Node.js", "Excel"] })
+    const { palabras } = analizar("Manejo de grúa horquilla. Excel - Node.js.", datos)
+    const presentes = palabras.filter((p) => p.enCv).map((p) => p.palabra)
+    expect(new Set(presentes)).toEqual(new Set(["grua", "horquilla", "excel", "node.js"]))
+  })
 })

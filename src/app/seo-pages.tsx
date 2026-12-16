@@ -1,28 +1,34 @@
 import Link from "next/link"
-import { Badge } from "@/components/atoms/Badge"
+import { ArrowRightIcon } from "@phosphor-icons/react/dist/ssr"
 import { buttonVariants } from "@/components/atoms/Button"
 import { Surface } from "@/components/atoms/Surface"
 import { Text } from "@/components/atoms/Text"
+import { Hoja } from "@/components/home/Hoja"
+import { LlamadoFinal } from "@/components/molecules/LlamadoFinal"
+import { PreguntasFrecuentes } from "@/components/molecules/PreguntasFrecuentes"
 import { SiteFooter } from "@/components/molecules/SiteFooter"
 import { SiteHeader } from "@/components/molecules/SiteHeader"
 import { JsonLd } from "@/components/seo/JsonLd"
-import { cn } from "@/components/ui/cn"
+import { GUIAS, type Pregunta } from "@/lib/contenido-inicio"
 import { ORGANIZATION, absoluteUrl, createBreadcrumbJsonLd } from "@/lib/seo"
+import type { PlantillaId } from "@/types"
 
 export interface SeoPageContent {
   path: string
   eyebrow: string
   title: string
   description: string
+  /** Plantilla que se muestra como hoja junto al titulo. */
+  plantilla: PlantillaId
   shortAnswer: {
     title: string
     body: string
   }
-  primaryCta?: {
+  primaryCta: {
     label: string
     href: string
   }
-  secondaryCta?: {
+  secondaryCta: {
     label: string
     href: string
   }
@@ -32,10 +38,7 @@ export interface SeoPageContent {
     title: string
     body: string
   }>
-  faq: Array<{
-    question: string
-    answer: string
-  }>
+  faq: Pregunta[]
 }
 
 interface SeoPageProps {
@@ -43,19 +46,6 @@ interface SeoPageProps {
 }
 
 export function SeoPage({ content }: SeoPageProps) {
-  const faqJsonLd = {
-    "@context": "https://schema.org",
-    "@type": "FAQPage",
-    mainEntity: content.faq.map((item) => ({
-      "@type": "Question",
-      name: item.question,
-      acceptedAnswer: {
-        "@type": "Answer",
-        text: item.answer,
-      },
-    })),
-  }
-
   const webPageJsonLd = {
     "@context": "https://schema.org",
     "@type": "WebPage",
@@ -89,89 +79,98 @@ export function SeoPage({ content }: SeoPageProps) {
   ])
 
   return (
-    <Surface variant="page" className="min-h-screen">
+    <>
       <JsonLd data={webPageJsonLd} />
       <JsonLd data={breadcrumbJsonLd} />
-      <JsonLd data={faqJsonLd} />
       <SiteHeader />
 
-      <Surface as="main" variant="page">
-      <Surface as="section" variant="stripAccent" className="px-4 py-10 md:px-6 md:py-14">
-        <div className="mx-auto max-w-5xl">
-          <Badge variant="accent" size="md" className="mb-4">
-            {content.eyebrow}
-          </Badge>
-          <Text as="h1" variant="pageTitle" className="max-w-4xl">
-            {content.title}
-          </Text>
-          <Text variant="bodyLarge" className="mt-5 max-w-3xl">
-            {content.description}
-          </Text>
-          <div className="mt-7 flex flex-col gap-3 sm:flex-row">
-            <Link
-              href={content.primaryCta?.href ?? "/editor"}
-              className={cn(buttonVariants({ variant: "primary", size: "lg" }), "min-h-14 text-base")}
-            >
-              {content.primaryCta?.label ?? "Empezar mi curriculum"}
-            </Link>
-            <Link
-              href={content.secondaryCta?.href ?? "/"}
-              className={cn(buttonVariants({ variant: "secondary", size: "lg" }), "min-h-14 border-2 text-base")}
-            >
-              {content.secondaryCta?.label ?? "Volver al inicio"}
-            </Link>
+      <main id="contenido">
+        <Surface as="section" variant="hero" className="overflow-clip px-5 pt-8 md:px-10 md:pt-12">
+          <div className="mx-auto grid max-w-[1120px] gap-x-16 md:grid-cols-[1.35fr_1fr]">
+            <div className="md:pb-20">
+              <Migas actual={content.eyebrow} />
+              <Text as="h1" variant="pageTitle" className="mt-4">
+                {content.title}
+              </Text>
+              <Text variant="bodyLarge" className="mt-5 max-w-2xl">
+                {content.description}
+              </Text>
+              <div className="mt-7 flex flex-col gap-2.5 sm:flex-row">
+                <Link href={content.primaryCta.href} className={buttonVariants({ size: "lg" })}>
+                  {content.primaryCta.label}
+                  <ArrowRightIcon size={20} weight="bold" />
+                </Link>
+                <Link href={content.secondaryCta.href} className={buttonVariants({ variant: "secondary", size: "lg" })}>
+                  {content.secondaryCta.label}
+                </Link>
+              </div>
+            </div>
+            <div aria-hidden="true" className="relative mt-9 h-56 md:mt-0 md:h-auto">
+              <Hoja
+                nombre={`enfermeria-${content.plantilla}`}
+                prioridad
+                sizes="(min-width: 768px) 400px, 72vw"
+                className="absolute inset-x-0 top-0 mx-auto aspect-[900/1273] w-[min(72vw,320px)] rotate-2 md:top-4 md:w-full md:max-w-[400px]"
+              />
+            </div>
           </div>
-        </div>
-      </Surface>
+        </Surface>
 
-      <section className="px-4 py-10 md:px-6">
-        <div className="mx-auto grid max-w-5xl gap-6 md:grid-cols-[0.72fr_0.28fr]">
-          <div className="space-y-5">
-            <Surface as="article" variant="notice" className="border-2 p-6">
+        <div className="mx-auto grid max-w-[1200px] gap-12 px-5 py-14 md:grid-cols-[1fr_300px] md:gap-20 md:px-10 md:py-24">
+          <div className="max-w-2xl">
+            <Surface as="section" variant="notice" className="rounded-3xl p-6 md:p-8">
               <Text as="h2" variant="panelTitle">{content.shortAnswer.title}</Text>
-              <Text className="mt-3 leading-8">{content.shortAnswer.body}</Text>
+              <Text className="mt-3 text-[17px] leading-7 text-text-main">{content.shortAnswer.body}</Text>
             </Surface>
             {content.sections.map((section) => (
-              <Surface as="article" key={section.title} variant="cardStrong" className="p-6">
-                <Text as="h2" variant="panelTitle">{section.title}</Text>
-                <Text className="mt-3 leading-8">{section.body}</Text>
-              </Surface>
+              <section key={section.title} className="mt-10 md:mt-12">
+                <Text as="h2" variant="panelTitle" className="md:text-3xl">{section.title}</Text>
+                <Text className="mt-3 text-[17px] leading-8">{section.body}</Text>
+              </section>
             ))}
+            <Text variant="small" className="mt-10 leading-6">
+              También se busca como: {content.relatedKeywords.join(", ")}.
+            </Text>
           </div>
 
-          <Surface as="aside" variant="panelMuted" className="border-2 border-border-strong p-5 md:sticky md:top-4 md:self-start">
-            <Text as="h2" variant="eyebrow" className="text-text-muted">
-              También puede servirle
-            </Text>
-            <Text className="mt-3 font-extrabold text-action-strong">
-              {content.primaryKeyword}
-            </Text>
-            <ul className="mt-4 space-y-2 text-sm leading-6 text-text-muted">
-              {content.relatedKeywords.map((keyword) => (
-                <li key={keyword} className="border-t border-border-subtle pt-2 first:border-t-0 first:pt-0">
-                  {keyword}
+          <aside className="md:sticky md:top-24 md:self-start">
+            <Text as="h2" variant="cardTitle">Otras guías</Text>
+            <ul className="mt-3 border-b border-border-subtle">
+              {GUIAS.filter((guia) => guia.href !== content.path).map((guia) => (
+                <li key={guia.href} className="border-t border-border-subtle">
+                  <Link href={guia.href} className="flex min-h-13 items-center justify-between gap-3 font-semibold underline-offset-4 hover:underline">
+                    {guia.nombre}
+                    <ArrowRightIcon size={18} className="shrink-0 text-text-muted" />
+                  </Link>
                 </li>
               ))}
             </ul>
-          </Surface>
+          </aside>
         </div>
-      </section>
 
-      <Surface as="section" variant="strip" className="px-4 py-10 md:px-6">
-        <div className="mx-auto max-w-5xl">
-          <Text as="h2" variant="sectionTitle" className="md:text-3xl">Preguntas frecuentes</Text>
-          <div className="mt-6 grid gap-4 md:grid-cols-2">
-            {content.faq.map((item) => (
-              <Surface as="article" key={item.question} variant="cardOnPage" className="border p-5">
-                <Text as="h3" variant="strong" className="font-extrabold">{item.question}</Text>
-                <Text className="mt-2">{item.answer}</Text>
-              </Surface>
-            ))}
-          </div>
-        </div>
-      </Surface>
-      </Surface>
+        <section className="mx-auto max-w-[1200px] px-5 pb-16 md:grid md:grid-cols-[1fr_1.7fr] md:gap-16 md:px-10 md:pb-28">
+          <Text as="h2" variant="sectionTitle" className="mb-5">Preguntas frecuentes</Text>
+          <PreguntasFrecuentes preguntas={content.faq} />
+        </section>
+
+        <LlamadoFinal
+          titulo="Tu CV puede quedar listo esta noche."
+          texto="Sin registro, sin marca de agua y desde el celular."
+          href={content.primaryCta.href}
+          etiqueta={content.primaryCta.label}
+        />
+      </main>
       <SiteFooter />
-    </Surface>
+    </>
+  )
+}
+
+export function Migas({ actual }: { actual: string }) {
+  return (
+    <nav aria-label="Ruta" className="flex items-center gap-2 text-[15px] text-text-muted">
+      <Link href="/" className="-my-2.5 inline-flex min-h-11 items-center underline underline-offset-4">Inicio</Link>
+      <span aria-hidden="true">/</span>
+      <span aria-current="page" className="font-semibold text-text-main">{actual}</span>
+    </nav>
   )
 }

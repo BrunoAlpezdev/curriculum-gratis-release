@@ -33,8 +33,8 @@ export function Textarea({
       <textarea
         id={textareaId}
         className={cn(
-          "min-h-[96px] border border-border-subtle bg-panel px-3 py-2 text-base text-text-main placeholder:text-text-muted/70 transition-colors focus:border-action-primary focus:ring-1 focus:ring-action-primary focus:outline-none resize-y",
-          error && "border-danger focus:border-danger focus:ring-danger",
+          "min-h-[112px] rounded-xl border border-border-strong/60 bg-panel px-3.5 py-3 text-base text-text-main placeholder:text-text-muted/70 transition-[border-color,box-shadow] focus:border-action-primary focus:ring-3 focus:ring-action-primary/20 focus:outline-none resize-y",
+          error && "border-danger focus:border-danger focus:ring-danger/20",
           className,
         )}
         {...props}

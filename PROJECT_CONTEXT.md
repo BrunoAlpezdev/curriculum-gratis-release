@@ -47,16 +47,21 @@ Promesa actual del producto:
 
 ## Entrada Principal
 
-- `src/app/page.tsx`: landing principal. Incluye JSON-LD de WebApplication, FAQ y HowTo, bloques SEO/trust, links a paginas SEO y CTA hacia `/editor`.
+- `src/app/page.tsx`: portada. Compone las secciones de `src/components/home/` y emite el JSON-LD HowTo; el FAQPage lo emite `PreguntasFrecuentes` y el de la app vive una sola vez en `layout.tsx`.
+- `src/lib/contenido-inicio.ts`: fuente unica del contenido de la portada (pasos, guias, preguntas, enlaces del sitio, aviso de ejemplo). De aqui salen el HTML visible, el JSON-LD y la version Markdown.
+- `src/components/home/`: secciones de la portada y `home.css` (solo la importa la portada). La historia va del domingo 21:42 al lunes 8:00. Islas cliente: `GaleriaPlantillas`, `PasosReloj` (el reloj sigue al scroll), `AvisoAts` (usa `compararConAviso`, el mismo algoritmo del editor) y `BarraPulgar` (boton fijo en celular y tono del encabezado). `Hoja` y `Foto` sirven las imagenes ya optimizadas.
+- `public/inicio/`: fotos generadas con IA (no retratan lugares reales), CV de ejemplo capturados de las plantillas reales y pantallas del editor en celular. Personas, empresas y avisos son inventados. Si cambia el aspecto del editor o de una plantilla, hay que volver a capturar `m-*.webp` y `cv/*.webp`.
 - `src/app/editor/page.tsx`: ruta principal del editor (default). Renderiza `AplicarPlantillaUrl` + `EditorWizard` (wizard guiado paso a paso). No usa header ni footer global; metadata noindex.
 - `src/app/legacy/editor/page.tsx`: editor clasico (`Editor`, todas las secciones en una vista) conservado en `/legacy/editor` para fallback/comparacion. noindex/nofollow. Cubierto por el middleware Clerk via matcher `/legacy/:path*` en `src/proxy.ts`.
 - `src/app/layout.tsx`: metadata global, tema inicial antes de hidratacion, JSON-LD SoftwareApplication y Vercel Analytics.
 - `src/proxy.ts`: integra `clerkMiddleware()` siguiendo la convencion Next.js 16 `proxy.ts`; no protege rutas todavia.
 - `src/editor/Editor.tsx`: shell client-side del editor dedicado. Controla modo `cv`/`carta`, tab mobile `editar`/`preview`, barra superior, panel de formulario y panel de vista previa.
-- `src/components/molecules/SiteHeader.tsx` y `src/components/molecules/SiteFooter.tsx`: navegacion y cierre global para home/paginas SEO, con CTA al editor y copy de privacidad.
+- `src/components/molecules/SiteHeader.tsx` y `src/components/molecules/SiteFooter.tsx`: navegacion y cierre de todas las paginas publicas. Comparten `ENLACES_SITIO`. En celular el menu es un `popover` nativo; `sobreFoto` monta el encabezado encima de la portada.
+- `src/components/molecules/BotonTema.tsx`: cambia el tema en las paginas publicas sin estado de React (clase `.dark` + localStorage `tema`). El editor usa `useTema`.
+- `src/components/molecules/PreguntasFrecuentes.tsx`: acordeon nativo (`<details name>`) y su FAQPage desde la misma lista.
+- `src/components/molecules/LlamadoFinal.tsx`: cierre con CTA de las paginas interiores.
 - `src/components/molecules/AuthActions.tsx`: botones opcionales de Clerk para iniciar sesion/crear cuenta o mostrar badge `Free` + `UserButton`.
-- `src/components/molecules/MarketingValueCard.tsx`: card reusable para bloques de valor en paginas de marketing/SEO.
-- `src/components/molecules/TemplateOptionCard.tsx`: card reusable para mostrar plantillas y CTA con plantilla preseleccionada.
+- `src/components/molecules/TemplateOptionCard.tsx`: plantilla con su captura real; toda la tarjeta enlaza al editor con la plantilla preseleccionada.
 - `src/components/molecules/AiSuggestionPanel.tsx`: panel reusable para sugerencias IA; centraliza aviso, aplicar, regenerar y descartar.
 - `src/editor/AplicarPlantillaUrl.tsx`: aplica `?plantilla=<id>` al store cuando carga `/editor`.
 
@@ -168,7 +173,7 @@ El texto CJK (chino/japones/coreano) no esta soportado por la fuente y saldra co
 
 ## UI y Design System
 
-- `src/app/globals.css`: tokens CSS globales para colores, superficies, texto, bordes y estados.
+- `src/app/globals.css`: tokens en `oklch` (papel, tinta azul noche y acento terracota); `.dark` solo redefine `--ds-*`. Titulares con Bricolage Grotesque (`font-display`), escenas de noche y preguntas con Newsreader (`font-noche`), texto con Inter. Las fuentes que solo usan los CV van sin preload en `layout.tsx`. Las animaciones por scroll se escriben en longhands: el minificador rompe el atajo `animation` con `animation-timeline`.
 - `src/components/atoms/Button.tsx`: fuente unica para botones y variantes.
 - `src/components/atoms/Text.tsx`: estilos tipograficos.
 - `src/components/atoms/Surface.tsx`: superficies/paneles/tarjetas/popovers.
@@ -189,7 +194,7 @@ Regla visual:
 
 ## SEO
 
-- `src/app/page.tsx`: home con contenido SEO y schema.
+- `src/app/page.tsx`: portada con contenido SEO y schema.
 - `src/app/seo-pages.tsx`: plantilla compartida para paginas SEO.
 - `src/app/crear-cv-gratis/page.tsx`: pagina SEO keyword crear CV gratis.
 - `src/app/plantillas-cv-gratis/page.tsx`: pagina SEO plantillas.
@@ -197,8 +202,9 @@ Regla visual:
 - `src/app/cv-ats-gratis/page.tsx`: pagina SEO para intencion conversacional sobre CV ATS, palabras clave, plantillas sobrias y revision local contra ofertas.
 - `src/app/formato-cv-harvard/page.tsx`: pagina SEO formato Harvard.
 - `src/app/sitemap.ts`: sitemap.
-- `src/app/robots.ts`: robots.
-- `src/app/opengraph-image.tsx`: OG image generada con paleta de marca (terracota), monograma `CV` y estilo de paneles (borde + sombra solida) del sitio.
+- `src/app/robots.ts`: permite todo y nombra a los bots de IA. Cloudflare esta delante del sitio y puede anteponer su propio bloque o responder 403 a esos bots: se configura en su panel (AI Crawl Control), no aqui.
+- `src/app/llms.txt/route.ts` y `src/app/index.md/route.ts`: la portada en Markdown para IA, generada por `src/lib/contenido-markdown.ts`.
+- `src/app/opengraph-image.tsx`: sirve `public/inicio/compartir.jpg` (captura compuesta de la portada) en la URL `/opengraph-image`.
 - Favicons estaticos en `public/` (`favicon.ico`, `favicon-48x48.png`, `logo-180.png`, `logo-512.png`) declarados en `layout.tsx`. No hay `src/app/icon.tsx` generado.
 
 Roles SEO actuales:
@@ -206,14 +212,14 @@ Roles SEO actuales:
 - `/crear-cv-gratis`: entrada directa al editor.
 - `/plantillas-cv-gratis`: comparador/selector de plantillas con CTAs preseleccionados.
 - `/formato-cv-harvard`: pagina educativa con CTA a plantilla `clasico` y comparacion ATS.
-- `/cv-ats-gratis`: guia educativa y transaccional para crear CV compatible con ATS; enlaza al editor con plantilla `clasico`.
+- `/cv-ats-gratis`: guia educativa y transaccional para crear CV compatible con ATS; enlaza al editor.
 - `/cv-chile`: guia local para postulaciones en Chile con CTA general al editor.
 
 Soporte SEO/GEO:
 
 - `src/lib/seo.ts`: constantes del sitio, URLs canonicas, metadata Open Graph/Twitter por pagina y serializacion JSON-LD sanitizada.
 - `src/components/seo/JsonLd.tsx`: componente reutilizable para structured data con escape de `<`.
-- `src/app/seo-pages.tsx`: plantilla de paginas SEO con FAQPage, WebPage, BreadcrumbList y bloque visible de respuesta corta para consultas conversacionales/AI Overviews.
+- `src/app/seo-pages.tsx`: plantilla de paginas SEO con WebPage, BreadcrumbList, respuesta corta visible, hoja de CV de ejemplo, enlaces a las otras guias y preguntas visibles (FAQPage via `PreguntasFrecuentes`).
 
 ## Backend Actual y Futuro
 

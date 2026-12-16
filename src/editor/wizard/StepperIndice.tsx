@@ -31,7 +31,7 @@ export function StepperIndice({ pasos, actual, onIr }: StepperIndiceProps) {
             onClick={() => onIr(i)}
             aria-current={activo ? "step" : undefined}
             className={cn(
-              "flex items-center gap-3 rounded-md px-3 py-2.5 text-left transition-colors",
+              "flex items-center min-h-12 justify-start gap-3 px-3 py-2 text-left",
               activo ? "bg-action-soft" : "hover:bg-panel-muted",
             )}
           >

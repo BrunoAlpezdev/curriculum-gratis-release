@@ -49,7 +49,7 @@ export function PreviewOverlay({ abierto, modo, onCerrar }: PreviewOverlayProps)
       className={cn("fixed inset-0 z-50 flex flex-col bg-app-bg md:hidden", !abierto && "invisible pointer-events-none")}
     >
       <Surface variant="toolbar" className="flex items-center justify-between px-4 py-3">
-        <Text as="h2" variant="strong" className="text-base font-extrabold">
+        <Text as="h2" variant="cardTitle">
           {modo === "carta" ? "Vista previa de la carta" : "Vista previa del CV"}
         </Text>
         <Button ref={botonCerrarRef} variant="ghost" size="icon" onClick={onCerrar} aria-label="Cerrar vista previa">

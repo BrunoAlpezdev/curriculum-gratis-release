@@ -14,7 +14,7 @@ export function AuthActions({ compact = false }: AuthActionsProps) {
       <Show when="signed-out">
         <SignInButton mode="modal">
           <Button type="button" variant="secondary" size="sm" className="min-h-10 whitespace-nowrap">
-            <span className="hidden sm:inline">Iniciar sesion</span>
+            <span className="hidden sm:inline">Iniciar sesión</span>
             <span className="sm:hidden">Entrar</span>
           </Button>
         </SignInButton>
@@ -33,7 +33,7 @@ export function AuthActions({ compact = false }: AuthActionsProps) {
         <UserButton
           appearance={{
             elements: {
-              userButtonAvatarBox: "h-9 w-9 border-2 border-border-strong shadow-[2px_2px_0_var(--color-border-strong)]",
+              userButtonAvatarBox: "h-9 w-9",
             },
           }}
         />

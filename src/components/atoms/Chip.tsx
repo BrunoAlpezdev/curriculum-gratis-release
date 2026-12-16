@@ -15,7 +15,7 @@ export function Chip({ children, onRemove, className }: ChipProps) {
       as="span"
       variant="panelMuted"
       className={cn(
-        "inline-flex items-center gap-1 px-3 py-1 text-sm text-text-main",
+        "inline-flex items-center gap-1 rounded-full py-1 pl-3.5 pr-1 text-sm text-text-main",
         className,
       )}
     >
@@ -26,7 +26,7 @@ export function Chip({ children, onRemove, className }: ChipProps) {
           onClick={onRemove}
           variant="iconSubtle"
           size="none"
-          className="ml-0.5 p-0.5"
+          className="size-9 rounded-full"
           aria-label="Eliminar"
         >
           <XIcon size={14} weight="bold" />

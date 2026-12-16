@@ -10,7 +10,7 @@ import { useCurriculumStore } from "@/lib/store"
 export const CONSEJOS_HABILIDADES = [
   "Evita habilidades genéricas que todos tienen: 'trabajo en equipo', 'comunicación efectiva', 'Microsoft Office'.",
   "Prioriza habilidades técnicas concretas y verificables: lenguajes, frameworks, herramientas, metodologías.",
-  "No pongas cosas obvias para el rol — si postulas como developer, poner 'HTML' no suma nada.",
+  "No pongas cosas obvias para el rol: si postulas como developer, poner 'HTML' no suma nada.",
   "10-12 habilidades es el punto justo. Más de eso parece que inflaste el CV.",
 ]
 

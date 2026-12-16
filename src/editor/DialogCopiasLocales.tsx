@@ -37,12 +37,12 @@ export function DialogCopiasLocales({ abierto, onCerrar, onRestaurar }: Props) {
     <>
       <DialogoModal abierto={abierto} onCerrar={onCerrar} ariaLabel="Copias locales">
         <Surface
-          variant="panel"
-          className="flex max-h-[85dvh] w-full flex-col border-0 shadow-2xl md:max-w-2xl"
+          variant="dialogo"
+          className="flex max-h-[85dvh] flex-col md:max-w-2xl"
         >
           <div className="flex items-start justify-between gap-3 border-b border-border-subtle px-4 py-3">
             <div className="min-w-0">
-              <Text as="h2" variant="strong" className="text-base font-extrabold">
+              <Text as="h2" variant="cardTitle">
                 Copias locales
               </Text>
               <Text variant="caption" className="mt-1 leading-relaxed">
@@ -106,7 +106,7 @@ export function DialogCopiasLocales({ abierto, onCerrar, onRestaurar }: Props) {
       <DialogoConfirmar
         abierto={copiaAEliminar !== null}
         titulo="Eliminar copia local"
-        descripcion="Esta copia se borrara de este navegador. No se puede deshacer."
+        descripcion="Esta copia se borrará de este navegador. No se puede deshacer."
         textoConfirmar="Eliminar"
         variante="peligro"
         onConfirmar={confirmarEliminar}

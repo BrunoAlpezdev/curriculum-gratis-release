@@ -215,7 +215,7 @@ export function PlantillaEjecutivo({ datos, personalizacion }: Props) {
         </div>
       </div>
     ),
-    destacadas: <SeccionesDestacadas datos={datos} color={color} estilo="ejecutivo" />,
+    destacadas: <SeccionesDestacadas key="destacadas" datos={datos} color={color} estilo="ejecutivo" />,
   }
 
   const contactos: { texto: string; url?: string }[] = [

@@ -78,7 +78,7 @@ function VistaMeses({
           onClick={onAnioAnterior}
           variant="iconSubtle"
           size="none"
-          className="p-1.5"
+          className="size-11"
         >
           <CaretLeftIcon size={16} className="text-text-muted" />
         </Button>
@@ -87,7 +87,7 @@ function VistaMeses({
           onClick={onClickAnio}
           variant="ghost"
           size="none"
-          className="px-2 py-0.5 text-sm text-text-main hover:text-action-strong"
+          className="h-11 px-3 text-base text-text-main hover:text-action-strong"
         >
           {anioVisible}
         </Button>
@@ -96,7 +96,7 @@ function VistaMeses({
           onClick={onAnioSiguiente}
           variant="iconSubtle"
           size="none"
-          className="p-1.5"
+          className="size-11"
         >
           <CaretRightIcon size={16} className="text-text-muted" />
         </Button>
@@ -112,7 +112,7 @@ function VistaMeses({
               onClick={() => onSeleccionarMes(m.valor)}
               variant={seleccionado ? "segmentedActive" : "ghost"}
               size="none"
-              className="py-2 text-sm"
+              className="h-11 text-sm"
             >
               {m.etiqueta}
             </Button>
@@ -124,7 +124,7 @@ function VistaMeses({
         onClick={onSoloAnio}
         variant={anioEsSeleccionado ? "segmentedActive" : "secondary"}
         size="none"
-        className="w-full border py-1.5 text-xs"
+        className="h-11 w-full text-sm"
       >
         {soloAnioLabel} {anioVisible}
       </Button>
@@ -154,7 +154,7 @@ function VistaAnios({
           onClick={() => setPaginaInicio((p) => Math.max(ANIO_MIN - (ANIO_MIN % ANIOS_POR_PAGINA), p - ANIOS_POR_PAGINA))}
           variant="iconSubtle"
           size="none"
-          className="p-1.5"
+          className="size-11"
         >
           <CaretLeftIcon size={16} className="text-text-muted" />
         </Button>
@@ -166,7 +166,7 @@ function VistaAnios({
           onClick={() => setPaginaInicio((p) => Math.min(ANIO_MAX - (ANIO_MAX % ANIOS_POR_PAGINA), p + ANIOS_POR_PAGINA))}
           variant="iconSubtle"
           size="none"
-          className="p-1.5"
+          className="size-11"
         >
           <CaretRightIcon size={16} className="text-text-muted" />
         </Button>
@@ -183,7 +183,7 @@ function VistaAnios({
               variant={a === anioSeleccionado ? "segmentedActive" : "ghost"}
               size="none"
               className={cn(
-                "py-2 text-sm",
+                "h-11 text-sm",
                 a === anioVisible && a !== anioSeleccionado && "bg-panel-muted text-text-main",
                 fueraDeRango && "opacity-30 cursor-not-allowed",
               )}
@@ -286,7 +286,7 @@ export function SelectorFecha({
         variant="plain"
         size="none"
         className={cn(
-          "h-11 border border-border-subtle bg-panel px-3 text-base text-left transition-colors focus:border-action-primary focus:ring-1 focus:ring-action-primary focus:outline-none cursor-pointer flex items-center gap-2",
+          "h-12 justify-start border border-border-strong/60 bg-panel px-3.5 text-base text-left focus:border-action-primary focus:ring-3 focus:ring-action-primary/20 focus:outline-none active:scale-100 flex items-center gap-2",
           tieneValor || esPresente ? "text-text-main" : "text-text-muted/70",
         )}
       >
@@ -323,7 +323,7 @@ export function SelectorFecha({
               onClick={seleccionarPresente}
               variant={esPresente ? "segmentedActive" : "secondary"}
               size="none"
-              className="w-full border py-2 text-sm"
+              className="h-11 w-full text-sm"
             >
               {textoPresente}
             </Button>
@@ -335,7 +335,7 @@ export function SelectorFecha({
               onClick={borrar}
               variant="secondary"
               size="none"
-              className="w-full border py-2 text-sm"
+              className="h-11 w-full text-sm"
             >
               {idiomaCv === "en" ? "Clear" : "Borrar"}
             </Button>

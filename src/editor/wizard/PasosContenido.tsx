@@ -18,7 +18,7 @@ import { CamposSeccionesDestacadas } from "@/editor/campos/CamposSeccionesDestac
 function SubSeccion({ titulo, children }: { titulo: string; children: React.ReactNode }) {
   return (
     <section className="flex flex-col gap-4">
-      <Text as="h3" variant="strong" className="text-sm uppercase tracking-wide text-text-muted">
+      <Text as="h3" variant="cardTitle">
         {titulo}
       </Text>
       {children}

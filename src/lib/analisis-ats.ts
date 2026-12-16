@@ -42,10 +42,13 @@ function normalizar(texto: string): string {
 function filtrarTokens(textoNormalizado: string): string[] {
   return textoNormalizado
     .split(/\s+/)
+    /* El punto y el guion se conservan dentro de la palabra (node.js, e-commerce)
+       pero no en los bordes: "horquilla." al final de una frase es "horquilla". */
+    .map((t) => t.replace(/^[.-]+|[.-]+$/g, ""))
     .filter((t) => t.length >= 2 && !STOPWORDS.has(t) && !/^\d+$/.test(t))
 }
 
-function tokenizar(texto: string): string[] {
+export function tokenizar(texto: string): string[] {
   return filtrarTokens(normalizar(texto))
 }
 
@@ -102,12 +105,9 @@ export function textoCv(datos: DatosCurriculum): string {
   return partes.filter(Boolean).join(" ")
 }
 
-export function analizar(jobDescription: string, datos: DatosCurriculum): ResultadoAnalisis {
-  const tokens = tokenizar(jobDescription)
-  if (tokens.length === 0) {
-    return { totalClaves: 0, encontradas: 0, palabras: [], recomendaciones: [] }
-  }
-
+/** Palabras clave de un aviso y si aparecen en el texto del CV. La usa tambien la portada. */
+export function compararConAviso(aviso: string, texto: string): PalabraClave[] {
+  const tokens = tokenizar(aviso)
   const frecuencias = new Map<string, number>()
   for (const t of tokens) {
     frecuencias.set(t, (frecuencias.get(t) ?? 0) + 1)
@@ -117,9 +117,9 @@ export function analizar(jobDescription: string, datos: DatosCurriculum): Result
      textarea de la oferta (useMemo), asi que evitamos el doble trabajo.
      Comparamos por token exacto (no substring) para no marcar "java" como
      presente cuando el CV solo dice "javascript". */
-  const cvTokens = new Set(tokenizar(textoCv(datos)))
+  const cvTokens = new Set(tokenizar(texto))
 
-  const palabras: PalabraClave[] = Array.from(frecuencias.entries())
+  return Array.from(frecuencias.entries())
     .map(([palabra, frecuencia]) => ({
       palabra,
       frecuencia,
@@ -127,7 +127,10 @@ export function analizar(jobDescription: string, datos: DatosCurriculum): Result
     }))
     .sort((a, b) => b.frecuencia - a.frecuencia)
     .slice(0, 30)
+}
 
+export function analizar(jobDescription: string, datos: DatosCurriculum): ResultadoAnalisis {
+  const palabras = compararConAviso(jobDescription, textoCv(datos))
   const encontradas = palabras.filter((p) => p.enCv).length
   return {
     totalClaves: palabras.length,

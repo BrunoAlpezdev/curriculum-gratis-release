@@ -11,8 +11,8 @@ import { analizar } from "@/lib/analisis-ats"
 
 export const CONSEJOS_ANALISIS_ATS = [
   "Pega la descripción del puesto al que postulas. Comparamos las palabras clave con las que ya están en tu CV.",
-  "Un match de 70%+ es bueno. Menos de 40% significa que el CV está mal alineado con el puesto.",
-  "No rellenes tu CV con keywords solo por pasar un ATS — los reclutadores humanos detectan el relleno al instante.",
+  "Una coincidencia de 70% o más es buena. Menos de 40% significa que el CV está mal alineado con el puesto.",
+  "No rellenes tu CV con palabras sueltas solo por pasar un ATS: los reclutadores detectan el relleno al instante.",
   "El análisis es 100% local, la descripción nunca sale de tu navegador.",
 ]
 
@@ -35,7 +35,7 @@ export function CamposAnalisisAts() {
   return (
     <>
       <Textarea
-        label="Descripción del puesto (Job Description)"
+        label="Texto del aviso de trabajo"
         placeholder="Pega aquí el texto del aviso de trabajo..."
         value={jd}
         onChange={(e) => setJd(e.target.value)}
@@ -48,13 +48,13 @@ export function CamposAnalisisAts() {
             <Text as="span" variant="label">
               Coincidencia con el puesto
             </Text>
-            <span className={`text-2xl font-bold ${colorPorcentaje}`}>
+            <span className={`font-display text-4xl font-bold tabular-nums ${colorPorcentaje}`}>
               {porcentaje}%
             </span>
           </div>
-          <div className="h-1.5 bg-border-subtle overflow-hidden">
+          <div className="h-2 overflow-hidden rounded-full bg-border-subtle">
             <div
-              className={`h-full transition-all ${
+              className={`h-full rounded-full transition-all ${
                 porcentaje >= 70
                   ? "bg-success"
                   : porcentaje >= 40
@@ -70,7 +70,7 @@ export function CamposAnalisisAts() {
 
           <div className="flex flex-col gap-2">
             <Text as="p" variant="label">
-              Keywords faltantes
+              Palabras que faltan en tu CV
             </Text>
             <div className="flex flex-wrap gap-1.5">
               {resultado.palabras.flatMap((p) => !p.enCv ? [
@@ -85,7 +85,7 @@ export function CamposAnalisisAts() {
                 ] : [])}
             </div>
             <Text as="p" variant="label" className="mt-1">
-              Keywords presentes
+              Palabras que ya tienes
             </Text>
             <div className="flex flex-wrap gap-1.5">
               {resultado.palabras.flatMap((p) => p.enCv ? [
@@ -106,7 +106,7 @@ export function CamposAnalisisAts() {
                 Acciones sugeridas
               </Text>
               {resultado.recomendaciones.map((recomendacion) => (
-                <Surface key={recomendacion.id} variant="panel" className="p-3 shadow-none">
+                <Surface key={recomendacion.id} variant="panel" className="rounded-xl p-3">
                   <div className="flex items-start gap-2">
                     <ArrowRightIcon size={16} className="mt-0.5 shrink-0 text-action-primary" />
                     <div className="min-w-0 flex-1">

@@ -5,7 +5,7 @@ const BASE_URL = "https://www.curriculum-gratis.cl"
 // Fecha del ultimo cambio de contenido. Se actualiza a mano cuando el contenido
 // cambia de forma relevante; usar new Date() haria que cada crawl viera "todo
 // cambio recien" y Google terminaria ignorando el lastModified.
-const LAST_UPDATED = "2026-05-28"
+const LAST_UPDATED = "2026-12-16"
 
 const ROUTES: Array<{
   path: string

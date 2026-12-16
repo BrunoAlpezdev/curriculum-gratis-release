@@ -25,7 +25,7 @@ export const CONSEJOS_PERSONALIZACION = [
   "Plantilla: las marcadas con ATS pasan los filtros automáticos de las empresas grandes. Si envías tu CV por un portal de empleo, usa una de esas.",
   "Color: azul o negro para roles corporativos, finanzas, derecho. Colores más fuertes si postulas a diseño o creatividad.",
   "Fuente: las Serif (con remates) van bien para roles clásicos. Las Sans-serif son más modernas y van mejor para tech.",
-  "Menos es más — un CV recargado visualmente distrae. El contenido tiene que ser la estrella, no el diseño.",
+  "Menos es más: un CV recargado visualmente distrae. El contenido tiene que ser la estrella, no el diseño.",
   "Idioma: cambia solo los títulos de las secciones. Tus datos los tienes que escribir tú en el idioma del país al que postulas.",
 ]
 
@@ -96,17 +96,29 @@ export function CamposPersonalizacion({ modo = "cv" }: { modo?: "cv" | "carta" }
               aria-pressed={personalizacion.plantilla === p.valor}
               variant={personalizacion.plantilla === p.valor ? "choiceActive" : "choice"}
               size="none"
-              className="block p-3"
+              className="flex flex-col items-stretch justify-start gap-0 overflow-hidden p-0"
             >
+              {/* eslint-disable-next-line @next/next/no-img-element -- miniatura ya optimizada en public/ */}
+              <img
+                src={`/inicio/cv/enfermeria-${p.valor}-s.webp`}
+                alt=""
+                width={600}
+                height={849}
+                loading="lazy"
+                decoding="async"
+                className="aspect-[5/4] w-full border-b border-border-subtle bg-white object-cover object-top"
+              />
+              <div className="p-3">
               <div className="flex items-center gap-1.5">
                 <Text variant="strong" className="text-sm">{p.etiqueta}</Text>
                 {p.ats && (
-                  <Badge variant="neutral" className="text-[10px]">
+                  <Badge variant="neutral" className="px-1.5 py-0.5 text-[11px]">
                     ATS
                   </Badge>
                 )}
               </div>
-              <Text variant="caption" className="mt-0.5">{p.descripcion}</Text>
+              <Text variant="caption" className="mt-0.5 font-normal">{p.descripcion}</Text>
+              </div>
             </Button>
           ))}
         </div>
@@ -115,7 +127,7 @@ export function CamposPersonalizacion({ modo = "cv" }: { modo?: "cv" | "carta" }
 
       <fieldset className="flex flex-col gap-2">
         <Text as="legend" variant="label">Color</Text>
-        <div className="flex flex-wrap gap-2.5 p-1">
+        <div className="flex flex-wrap gap-3 p-1">
           {COLORES_TEMA.map((c) => (
             <Button
               key={c.valor}
@@ -126,10 +138,9 @@ export function CamposPersonalizacion({ modo = "cv" }: { modo?: "cv" | "carta" }
               variant="plain"
               size="none"
               className={cn(
-                "size-8 cursor-pointer rounded-full transition-transform",
+                "size-11 rounded-full",
                 personalizacion.color === c.valor
-                  ? "ring-2 ring-offset-2 ring-border-strong ring-offset-app-bg"
-                  : "hover:scale-105",
+                  && "ring-2 ring-text-main ring-offset-3 ring-offset-app-bg",
               )}
               style={{ backgroundColor: c.hex }}
             />
@@ -148,7 +159,7 @@ export function CamposPersonalizacion({ modo = "cv" }: { modo?: "cv" | "carta" }
               aria-pressed={(personalizacion.fuente ?? "inter") === f.valor}
               variant={(personalizacion.fuente ?? "inter") === f.valor ? "choiceActive" : "choice"}
               size="none"
-              className="flex items-baseline gap-2 px-3 py-2"
+              className="flex min-h-12 items-center justify-start gap-2 px-3.5"
             >
               <Text
                 as="span"
@@ -194,7 +205,7 @@ export function CamposPersonalizacion({ modo = "cv" }: { modo?: "cv" | "carta" }
                 setSobreIndex(null)
               }}
               className={cn(
-                "flex items-center gap-2 border px-2.5 py-2 bg-panel transition-colors",
+                "flex items-center gap-2 rounded-xl border bg-panel py-1 pl-3 pr-1 transition-colors",
                 arrastrando === i
                   ? "opacity-40 border-action-primary"
                   : sobreIndex === i && arrastrando !== null
@@ -215,10 +226,10 @@ export function CamposPersonalizacion({ modo = "cv" }: { modo?: "cv" | "carta" }
                 disabled={i === 0}
                 variant="iconSubtle"
                 size="none"
-                className="p-1 disabled:cursor-not-allowed"
-                aria-label="Subir"
+                className="size-11 disabled:cursor-not-allowed"
+                aria-label={`Subir ${ETIQUETAS_SECCION_ORDENABLE[id]}`}
               >
-                <ArrowUpIcon size={14} />
+                <ArrowUpIcon size={18} />
               </Button>
               <Button
                 type="button"
@@ -226,10 +237,10 @@ export function CamposPersonalizacion({ modo = "cv" }: { modo?: "cv" | "carta" }
                 disabled={i === ordenSecciones.length - 1}
                 variant="iconSubtle"
                 size="none"
-                className="p-1 disabled:cursor-not-allowed"
-                aria-label="Bajar"
+                className="size-11 disabled:cursor-not-allowed"
+                aria-label={`Bajar ${ETIQUETAS_SECCION_ORDENABLE[id]}`}
               >
-                <ArrowDownIcon size={14} />
+                <ArrowDownIcon size={18} />
               </Button>
             </div>
           ))}

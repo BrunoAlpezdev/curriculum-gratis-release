@@ -35,7 +35,7 @@ function BloqueColapsable({
       >
         <div className="flex items-center gap-2">
           <span className="text-action-strong">{icono}</span>
-          <Text as="h3" variant="strong" className="text-base font-extrabold">{titulo}</Text>
+          <Text as="h3" variant="cardTitle">{titulo}</Text>
         </div>
         <CaretDownIcon
           size={16}

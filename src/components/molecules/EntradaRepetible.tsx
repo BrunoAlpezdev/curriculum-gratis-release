@@ -22,13 +22,13 @@ export function EntradaRepetible({
 
   return (
     <Surface variant="panelMuted" className="relative flex flex-col gap-3 p-4">
-      <div className="absolute top-3 right-3">
+      <div className="absolute top-1.5 right-1.5">
         <Button
           variant="ghost"
           size="icon"
           onClick={() => (confirmarEliminar ? setConfirmando(true) : onEliminar())}
           aria-label="Eliminar entrada"
-          className="size-7 text-text-muted hover:text-danger"
+          className="size-11 text-text-muted hover:text-danger"
         >
           <TrashIcon size={16} />
         </Button>

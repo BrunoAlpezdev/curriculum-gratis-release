@@ -12,11 +12,11 @@ import { comprimirFoto } from "@/lib/comprimir-imagen"
 const TAMANO_MAX_FOTO = 10_000_000 // 10 MB (solo como sanidad; se comprime al subir)
 
 export const CONSEJOS_DATOS_PERSONALES = [
-  "Pon solo ciudad y país en ubicación — la dirección completa es innecesaria y un riesgo de privacidad.",
+  "Pon solo ciudad y país en ubicación: la dirección completa es innecesaria y un riesgo de privacidad.",
   "El título profesional es lo primero que lee el reclutador. Sé específico: 'Desarrollador Frontend React' es mucho mejor que 'Desarrollador'.",
   "Usa un email profesional. Nada de mails de cuando tenías 15 años.",
-  "LinkedIn es casi obligatorio hoy. GitHub/portafolio solo si son relevantes para el puesto — no ensucies con enlaces que no aportan.",
-  "Los enlaces van sin 'https://' — se ven más limpios y ocupan menos ancho.",
+  "LinkedIn es casi obligatorio hoy. GitHub/portafolio solo si son relevantes para el puesto, no ensucies con enlaces que no aportan.",
+  "Los enlaces van sin 'https://': se ven más limpios y ocupan menos ancho.",
   "La foto es opcional y solo sale en plantillas visuales. En USA/Canadá/UK no la pongas nunca; en Chile y Latam varía según la empresa.",
 ]
 

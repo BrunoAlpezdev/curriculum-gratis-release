@@ -48,7 +48,7 @@ export interface Paso {
 /**
  * Fuente de verdad de los pasos del wizard. `completo` se deriva del store de
  * forma reactiva, así el índice marca el progreso solo a medida que el usuario
- * escribe — sin estado duplicado ni efectos.
+ * escribe, sin estado duplicado ni efectos.
  */
 export function useEditorPasos(modo: Modo): Paso[] {
   const datos = useCurriculumStore((s) => s.datos)
@@ -163,7 +163,7 @@ export function useEditorPasos(modo: Modo): Paso[] {
     {
       id: "extras",
       titulo: "Extras",
-      descripcion: "Opcional — sáltalo si no aplica",
+      descripcion: "Opcional, sáltalo si no aplica",
       icono: <PlusCircleIcon size={20} />,
       opcional: true,
       consejos: CONSEJOS_PROYECTOS,

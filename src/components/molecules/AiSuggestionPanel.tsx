@@ -34,7 +34,7 @@ export function AiSuggestionPanel({
           </Text>
         </div>
         <Text variant="caption" className="mt-1 leading-relaxed">
-          Se guardara una copia local antes de aplicar. Revisa la sugerencia: la IA puede equivocarse u omitir matices.
+          Se guardará una copia local antes de aplicar. Revisa la sugerencia: la IA puede equivocarse u omitir matices.
         </Text>
         <Text variant="small" className={multiline ? "mt-3 whitespace-pre-line leading-relaxed" : "mt-3 leading-relaxed"}>
           {text}

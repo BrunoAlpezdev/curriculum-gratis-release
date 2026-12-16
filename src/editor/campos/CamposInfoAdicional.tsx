@@ -4,7 +4,7 @@ import { Input } from "@/components/atoms/Input"
 import { useCurriculumStore } from "@/lib/store"
 
 export const CONSEJOS_INFO_ADICIONAL = [
-  "Ambos campos son opcionales. Déjalos en blanco si prefieres no exponerlos — no todos los cargos lo piden.",
+  "Ambos campos son opcionales. Déjalos en blanco si prefieres no exponerlos, no todos los cargos lo piden.",
   "Disponibilidad suele ser importante para puestos operativos y retail. Si estás sin trabajo, 'Inmediata' juega a tu favor.",
   "Pretensión de renta: si la postulación la pide explícitamente, cúmplela. Si no, ponerla de más puede quedarte caro (alta o baja).",
   "Formato: puedes poner monto líquido ('$1.800.000 liquido') o bruto, siempre deja claro cuál es.",

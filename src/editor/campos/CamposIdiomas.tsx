@@ -11,9 +11,9 @@ import type { NivelIdioma } from "@/types"
 
 export const CONSEJOS_IDIOMAS = [
   "Usa niveles claros: Nativo, Avanzado (C1/C2), Intermedio (B1/B2), Básico (A1/A2). Nada de 'bueno' o 'regular'.",
-  "No sobreestimes tu nivel — en muchas entrevistas te van a hablar directo en el idioma.",
+  "No sobreestimes tu nivel: en muchas entrevistas te van a hablar directo en el idioma.",
   "El inglés es casi obligatorio hoy aunque no lo pidan explícitamente. Si lo tienes, ponlo.",
-  "Solo lista idiomas en los que realmente puedes desenvolverte — no infles con idiomas que estudiaste 3 meses.",
+  "Solo lista idiomas en los que realmente puedes desenvolverte, no infles con idiomas que estudiaste 3 meses.",
 ]
 
 export function CamposIdiomas() {

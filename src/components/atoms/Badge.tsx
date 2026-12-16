@@ -2,18 +2,18 @@ import { cva, type VariantProps } from "class-variance-authority"
 import type { ComponentPropsWithoutRef } from "react"
 import { cn } from "@/components/ui/cn"
 
-const badgeVariants = cva("inline-flex items-center gap-1 font-bold leading-none", {
+const badgeVariants = cva("inline-flex items-center gap-1 rounded-md font-semibold leading-none", {
   variants: {
     variant: {
-      accent: "border border-action-primary bg-panel text-action-strong",
+      accent: "bg-action-soft text-action-strong",
       neutral: "bg-panel-muted text-action-strong",
       danger: "border border-danger-line bg-danger-soft text-danger-text",
       success: "border border-success-line bg-success-soft text-success-text",
       solid: "bg-action-primary text-action-primary-fg",
     },
     size: {
-      sm: "px-2 py-0.5 text-[11px]",
-      md: "px-3 py-1 text-sm",
+      sm: "px-2 py-1 text-xs",
+      md: "px-3 py-1.5 text-sm",
       square: "size-10 justify-center text-lg",
     },
   },

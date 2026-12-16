@@ -27,11 +27,11 @@ export function SheetIndice({ abierto, pasos, actual, onIr, onCerrar }: SheetInd
       className="md:hidden"
     >
       <Surface
-        variant="popover"
-        className="w-full max-h-[80dvh] overflow-y-auto rounded-t-2xl p-4"
+        variant="dialogo"
+        className="max-h-[80dvh] overflow-y-auto p-4 pb-[calc(1rem+env(safe-area-inset-bottom))]"
       >
         <div className="mb-3 flex items-center justify-between">
-          <Text as="h2" variant="strong" className="text-base font-extrabold">Ir a un paso</Text>
+          <Text as="h2" variant="cardTitle">Ir a un paso</Text>
           <Button variant="ghost" size="icon" onClick={onCerrar} aria-label="Cerrar">
             <XIcon size={18} />
           </Button>

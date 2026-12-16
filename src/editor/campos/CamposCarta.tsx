@@ -15,7 +15,7 @@ import { useCurriculumStore } from "@/lib/store"
 import { useUsageLimits } from "@/lib/use-usage-limits"
 
 export const CONSEJOS_CARTA = [
-  "Corta, concreta y personalizada. 3 párrafos es lo ideal — si no lees tu carta completa sin distraerte, el reclutador tampoco lo hará.",
+  "Corta, concreta y personalizada. 3 párrafos es lo ideal: si no lees tu carta completa sin distraerte, el reclutador tampoco lo hará.",
   "Siempre menciona la empresa y el cargo explícitamente. Una carta genérica se nota y resta puntos.",
   "No repitas tu CV. La carta es para contar el 'por qué yo' y 'por qué ustedes', no para listar logros.",
   "Destinatario: si conoces el nombre (Sra./Sr. Apellido), mejor que un 'A quién corresponda'.",

@@ -8,7 +8,7 @@ import { EntradaRepetible } from "@/components/molecules/EntradaRepetible"
 import { useCurriculumStore } from "@/lib/store"
 
 export const CONSEJOS_PROYECTOS = [
-  "Perfectos si tienes poca experiencia laboral — proyectos personales, de bootcamp o freelance muestran lo que puedes hacer.",
+  "Perfectos si tienes poca experiencia laboral: proyectos personales, de bootcamp o freelance muestran lo que puedes hacer.",
   "Incluye siempre el enlace: GitHub, Vercel, tienda de apps, o el sitio en vivo. Un proyecto sin link pierde la mitad del impacto.",
   "Tecnologías separadas por coma (ej: 'React, Node.js, PostgreSQL'). Pon primero las más relevantes al puesto.",
   "2-4 proyectos bien descritos rinden más que 10 proyectos genéricos tipo 'TODO list'.",

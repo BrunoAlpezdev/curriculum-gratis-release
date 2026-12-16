@@ -11,7 +11,7 @@ import { useCurriculumStore } from "@/lib/store"
 export const CONSEJOS_EXPERIENCIA = [
   "Empieza cada logro con un verbo de acción: 'Implementé', 'Reduje', 'Lideré', 'Optimicé'.",
   "Cuantifica siempre que puedas: 'Reduje el tiempo de carga un 40%' es infinitamente mejor que 'Mejoré el rendimiento'.",
-  "Ordena de más reciente a más antiguo — el reclutador lee de arriba para abajo.",
+  "Ordena de más reciente a más antiguo: el reclutador lee de arriba para abajo.",
   "Describe el impacto, no solo las tareas. 'Atendí clientes' vs 'Atendí 80+ clientes diarios manteniendo 95% de satisfacción'.",
 ]
 

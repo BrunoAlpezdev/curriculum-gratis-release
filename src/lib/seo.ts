@@ -4,7 +4,7 @@ export const SITE_URL = "https://www.curriculum-gratis.cl"
 export const SITE_NAME = "Curriculum Gratis"
 export const LOGO_URL = `${SITE_URL}/logo-512.png`
 export const OG_IMAGE_URL = `${SITE_URL}/opengraph-image`
-export const OG_IMAGE_ALT = "Curriculum Gratis - Crea tu CV Profesional y Descargalo en PDF"
+export const OG_IMAGE_ALT = "Curriculum Gratis - Crea tu CV Profesional y Descárgalo en PDF"
 
 export const ORGANIZATION = {
   "@type": "Organization",

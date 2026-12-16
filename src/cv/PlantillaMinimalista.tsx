@@ -186,7 +186,7 @@ export function PlantillaMinimalista({ datos, personalizacion }: Props) {
         </div>
       </div>
     ),
-    destacadas: <SeccionesDestacadas datos={datos} color={color} estilo="minimalista" />,
+    destacadas: <SeccionesDestacadas key="destacadas" datos={datos} color={color} estilo="minimalista" />,
   }
 
   return (

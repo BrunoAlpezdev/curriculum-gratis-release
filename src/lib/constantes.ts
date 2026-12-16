@@ -63,12 +63,12 @@ export const COLORES_TEMA: {
 
 export const PLANTILLAS: { valor: PlantillaId; etiqueta: string; descripcion: string; ats: boolean }[] = [
   { valor: "clasico", etiqueta: "Harvard", descripcion: "Sobrio y legible por sistemas ATS", ats: true },
-  { valor: "minimalista", etiqueta: "Minimalista", descripcion: "Plano y elegante — legible por sistemas ATS", ats: true },
-  { valor: "moderno", etiqueta: "Barra a un lado", descripcion: "Barra lateral con iconos y color", ats: false },
+  { valor: "ats-visual", etiqueta: "ATS Visual", descripcion: "Barra superior y lectura de una columna", ats: true },
+  { valor: "minimalista", etiqueta: "Minimalista", descripcion: "Plano y elegante, legible por sistemas ATS", ats: true },
+  { valor: "moderno", etiqueta: "Barra a un lado", descripcion: "Barra lateral con íconos y color", ats: false },
   { valor: "colorido", etiqueta: "Barra superior", descripcion: "Encabezado grande con formas decorativas", ats: false },
-  { valor: "ejecutivo", etiqueta: "Ejecutivo", descripcion: "Encabezado centrado y fechas al margen, sobrio y elegante", ats: false },
-  { valor: "compacto", etiqueta: "Compacto", descripcion: "Dos columnas densas para aprovechar cada centimetro", ats: false },
-  { valor: "ats-visual", etiqueta: "ATS Visual", descripcion: "Barra superior y lectura de una columna, compatible con ATS", ats: true },
+  { valor: "ejecutivo", etiqueta: "Ejecutivo", descripcion: "Encabezado centrado y fechas al margen", ats: false },
+  { valor: "compacto", etiqueta: "Compacto", descripcion: "Dos columnas densas para aprovechar cada centímetro", ats: false },
 ]
 
 export const FUENTES: { valor: FuenteId; etiqueta: string; tipo: string; jsPdf: string }[] = [

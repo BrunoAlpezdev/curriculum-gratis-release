@@ -7,10 +7,10 @@ import { EntradaRepetible } from "@/components/molecules/EntradaRepetible"
 import { useCurriculumStore } from "@/lib/store"
 
 export const CONSEJOS_REFERENCIAS = [
-  "Siempre pide permiso antes de poner a alguien como referencia — nada peor que un ex jefe sorprendido por una llamada.",
+  "Siempre pide permiso antes de poner a alguien como referencia. Nada peor que un ex jefe sorprendido por una llamada.",
   "Indica la relación ('Jefe directo', 'Cliente', 'Profesor guía'). Sin contexto una referencia pierde peso.",
   "Ideal: 2 o 3 referencias. Una sola puede verse justa; más de cuatro ocupa espacio valioso.",
-  "Si postulas a algo muy público, considera omitir el teléfono y dejar solo el email — tu referencia te lo va a agradecer.",
+  "Si postulas a algo muy público, considera omitir el teléfono y dejar solo el email. Tu referencia te lo va a agradecer.",
 ]
 
 export function CamposReferencias() {

@@ -14,12 +14,12 @@ export function PasoLayout({ paso, children }: { paso: Paso; children: React.Rea
     <div className="flex flex-col gap-5">
       <header className="flex flex-col gap-2">
         <div className="flex items-center gap-3">
-          <span className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-action-soft text-action-strong">
+          <span className="flex size-11 shrink-0 items-center justify-center rounded-xl bg-action-soft text-action-strong">
             {paso.icono}
           </span>
           <div className="min-w-0 flex-1">
             <div className="flex flex-wrap items-center gap-2">
-              <Text as="h2" variant="strong" className="text-xl font-extrabold">
+              <Text as="h2" variant="panelTitle">
                 {paso.titulo}
               </Text>
               {paso.opcional && <Badge variant="neutral">Opcional</Badge>}

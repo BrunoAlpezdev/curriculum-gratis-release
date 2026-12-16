@@ -219,7 +219,7 @@ export function PlantillaModerno({ datos, personalizacion }: Props) {
         </div>
       </div>
     ),
-    destacadas: <SeccionesDestacadas datos={datos} color={color} estilo="moderno" />,
+    destacadas: <SeccionesDestacadas key="destacadas" datos={datos} color={color} estilo="moderno" />,
   }
 
   return (

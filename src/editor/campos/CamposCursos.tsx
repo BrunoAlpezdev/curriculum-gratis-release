@@ -8,9 +8,9 @@ import { EntradaRepetible } from "@/components/molecules/EntradaRepetible"
 import { useCurriculumStore } from "@/lib/store"
 
 export const CONSEJOS_CURSOS = [
-  "En Chile los cursos SENCE, OTEC y bootcamps pesan harto. Si es relevante para el puesto, póngalo — no importa que sea corto.",
+  "En Chile los cursos SENCE, OTEC y bootcamps pesan harto. Si es relevante para el puesto, ponlo, no importa que sea corto.",
   "Las certificaciones con logo reconocible (AWS, Google, Scrum Alliance, Microsoft) son oro: ponlas primero.",
-  "Incluye el enlace del certificado si lo tienes — los reclutadores curiosos lo van a abrir.",
+  "Incluye el enlace del certificado si lo tienes: los reclutadores curiosos lo van a abrir.",
   "Ordena por relevancia, no por fecha. Una certificación AWS de 2022 pesa más que un curso genérico de 2024.",
 ]
 

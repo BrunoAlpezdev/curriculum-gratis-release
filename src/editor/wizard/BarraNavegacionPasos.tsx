@@ -29,13 +29,13 @@ export function BarraNavegacionPasos({
         size="md"
         onClick={onAnterior}
         disabled={esPrimero}
-        className="min-w-24"
+        className="min-w-28"
       >
         <ArrowLeftIcon size={16} />
         Atrás
       </Button>
       {!esUltimo && (
-        <Button variant="primary" size="md" onClick={onSiguiente} className="min-w-24">
+        <Button variant="primary" size="md" onClick={onSiguiente} className="min-w-28 flex-1 md:flex-none">
           {opcional ? "Saltar" : "Siguiente"}
           <ArrowRightIcon size={16} />
         </Button>

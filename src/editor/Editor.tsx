@@ -60,7 +60,7 @@ export function Editor() {
           className="min-h-10"
         >
           <EnvelopeIcon size={14} />
-          Carta de presentación
+          <span>Carta<span className="max-[359px]:sr-only"> de presentación</span></span>
         </Button>
       </Surface>
 

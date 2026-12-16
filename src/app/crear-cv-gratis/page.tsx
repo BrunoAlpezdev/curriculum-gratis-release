@@ -13,10 +13,11 @@ const content: SeoPageContent = {
   eyebrow: "Crear CV gratis",
   title: "Crear CV gratis online en Chile y descargarlo en PDF",
   description:
-    "Entrada directa para completar datos, revisar el CV y descargarlo en PDF. Ideal si ya quieres empezar, sin comparar formatos primero.",
+    "Completa tus datos, revisa el CV y descárgalo en PDF. Ideal si ya quieres empezar, sin comparar formatos primero.",
+  plantilla: "moderno",
   shortAnswer: {
-    title: "¿Como crear un CV gratis online?",
-    body: "Entra al editor, completa tus datos, elige una plantilla profesional, revisa la vista previa y descarga el curriculum en PDF. No necesitas cuenta; la informacion queda guardada en tu navegador salvo que actives funciones opcionales como IA o correo.",
+    title: "¿Cómo crear un CV gratis online?",
+    body: "Entra al editor, completa tus datos, elige una plantilla profesional, revisa la vista previa y descarga el currículum en PDF. No necesitas cuenta; la información queda guardada en tu navegador salvo que actives funciones opcionales como IA o correo.",
   },
   primaryCta: { label: "Crear mi CV ahora", href: "/editor" },
   secondaryCta: { label: "Ver plantillas primero", href: "/plantillas-cv-gratis" },
@@ -30,34 +31,34 @@ const content: SeoPageContent = {
   ],
   sections: [
     {
-      title: "Como crear un CV gratis en minutos",
-      body: "Esta pagina es la entrada rapida al editor. Completa datos personales, perfil profesional, experiencia, educacion, habilidades e idiomas; mientras escribes, la vista previa muestra el resultado antes de descargar.",
+      title: "Cómo crear un CV gratis en minutos",
+      body: "Entra directo al editor y completa datos personales, perfil profesional, experiencia, educación, habilidades e idiomas; mientras escribes, la vista previa muestra el resultado antes de descargar.",
     },
     {
       title: "Sin registro y con datos privados",
-      body: "No necesitas crear una cuenta para editar y descargar. La informacion queda guardada en tu navegador; solo se envia al servidor si usas funciones opcionales como correo o IA.",
+      body: "No necesitas crear una cuenta para editar y descargar. La información queda guardada en tu navegador; solo se envía al servidor si usas funciones opcionales como correo o IA.",
     },
     {
-      title: "Descarga tu curriculum en PDF",
-      body: "Cuando el CV este listo, descargalo como PDF para enviarlo a empresas, subirlo a portales de empleo o adjuntarlo en postulaciones laborales. Si quieres elegir diseño antes, usa la pagina de plantillas.",
+      title: "Descarga tu currículum en PDF",
+      body: "Cuando el CV esté listo, descárgalo como PDF para enviarlo a empresas, subirlo a portales de empleo o adjuntarlo en postulaciones laborales. Si quieres elegir diseño antes, usa la página de plantillas.",
     },
   ],
   faq: [
     {
-      question: "¿Crear el CV es realmente gratis?",
-      answer: "Si. Puedes completar, personalizar y descargar tu CV en PDF sin pagar y sin marcas de agua.",
+      pregunta: "¿Crear el CV es realmente gratis?",
+      respuesta: "Sí. Puedes completar, personalizar y descargar tu CV en PDF sin pagar y sin marcas de agua.",
     },
     {
-      question: "¿Necesito instalar algo?",
-      answer: "No. El creador de CV funciona online desde el navegador, tanto en computador como en celular.",
+      pregunta: "¿Necesito instalar algo?",
+      respuesta: "No. El creador de CV funciona online desde el navegador, tanto en computador como en celular.",
     },
     {
-      question: "¿Puedo editar mi CV despues?",
-      answer: "Si. Tus datos quedan guardados localmente en tu navegador para que puedas volver y modificar el curriculum.",
+      pregunta: "¿Puedo editar mi CV después?",
+      respuesta: "Sí. Tus datos quedan guardados localmente en tu navegador para que puedas volver y modificar el currículum.",
     },
     {
-      question: "¿Sirve para postulaciones en Chile?",
-      answer: "Si. El formato esta pensado para crear un CV claro, profesional y facil de leer para procesos laborales en Chile.",
+      pregunta: "¿Sirve para postulaciones en Chile?",
+      respuesta: "Sí. El formato está pensado para crear un CV claro, profesional y fácil de leer para procesos laborales en Chile.",
     },
   ],
 }

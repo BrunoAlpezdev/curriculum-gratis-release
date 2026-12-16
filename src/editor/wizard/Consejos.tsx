@@ -22,7 +22,7 @@ export function Consejos({ consejos }: { consejos: string[] }) {
         onClick={() => setAbierto((v) => !v)}
         variant="plain"
         size="none"
-        className="flex w-fit items-center gap-1.5 text-action-strong"
+        className="-my-1.5 flex min-h-11 w-fit items-center gap-1.5 text-action-strong"
         aria-expanded={abierto}
       >
         <LightbulbIcon size={14} weight="fill" />
@@ -44,9 +44,9 @@ export function Consejos({ consejos }: { consejos: string[] }) {
         )}
       >
         <div className="overflow-hidden">
-          <Surface as="ul" variant="notice" className="mt-2 flex flex-col gap-1.5 px-3 py-2.5 shadow-none">
+          <Surface as="ul" variant="notice" className="mt-2 flex flex-col gap-1.5 px-3 py-2.5 ">
             {consejos.map((t) => (
-              <li key={t} className="flex items-start gap-2 text-xs leading-relaxed text-text-main">
+              <li key={t} className="flex items-start gap-2 text-sm leading-relaxed text-text-main">
                 <span className="mt-0.5 shrink-0 text-action-primary">•</span>
                 {t}
               </li>

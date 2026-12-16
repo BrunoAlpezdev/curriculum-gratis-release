@@ -9,9 +9,9 @@ import { EntradaRepetible } from "@/components/molecules/EntradaRepetible"
 import { useCurriculumStore } from "@/lib/store"
 
 export const CONSEJOS_EDUCACION = [
-  "Si tienes más de 2 años de experiencia laboral, la educación va DESPUÉS de la experiencia — lo que importa es lo que hiciste, no dónde estudiaste.",
+  "Si tienes más de 2 años de experiencia laboral, la educación va DESPUÉS de la experiencia: lo que importa es lo que hiciste, no dónde estudiaste.",
   "No enumeres materias ni promedio salvo que sean excepcionalmente relevantes para el puesto.",
-  "Las certificaciones de AWS, Google, Microsoft o cursos de plataformas reconocidas tienen peso real — ponlas.",
+  "Las certificaciones de AWS, Google, Microsoft o cursos de plataformas reconocidas tienen peso real, ponlas.",
   "Si tu título no es directamente relevante para el puesto, menciona solo la institución y el área general.",
 ]
 

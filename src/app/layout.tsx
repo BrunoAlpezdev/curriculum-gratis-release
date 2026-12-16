@@ -1,5 +1,13 @@
-import type { Metadata } from "next"
-import { Inter, Roboto, Lato, Merriweather, Libre_Baskerville } from "next/font/google"
+import type { Metadata, Viewport } from "next"
+import {
+  Bricolage_Grotesque,
+  Inter,
+  Lato,
+  Libre_Baskerville,
+  Merriweather,
+  Newsreader,
+  Roboto,
+} from "next/font/google"
 import Script from "next/script"
 import { Analytics } from "@vercel/analytics/next"
 import { SpeedInsights } from "@vercel/speed-insights/next"
@@ -8,7 +16,20 @@ import { LOGO_URL, ORGANIZATION, SITE_NAME, SITE_URL } from "@/lib/seo"
 import "./globals.css"
 
 /* Fuentes reales self-hosted por next/font (subset latin, font-display swap).
-   Inter es variable → sin weight. El resto pide 400/700 y ambas cursivas. */
+   El sitio usa Inter, Bricolage Grotesque (titulares) y Newsreader (escenas de
+   noche). Roboto, Lato, Merriweather y Libre Baskerville son solo para los CV:
+   van sin preload para no bajarlas en paginas que no las muestran. */
+const bricolage = Bricolage_Grotesque({
+  subsets: ["latin"],
+  axes: ["opsz"],
+  variable: "--font-bricolage",
+})
+const newsreader = Newsreader({
+  subsets: ["latin"],
+  axes: ["opsz"],
+  variable: "--font-newsreader",
+  preload: false,
+})
 const inter = Inter({
   subsets: ["latin"],
   style: ["normal", "italic"],
@@ -19,27 +40,33 @@ const roboto = Roboto({
   weight: ["400", "700"],
   style: ["normal", "italic"],
   variable: "--font-roboto",
+  preload: false,
 })
 const lato = Lato({
   subsets: ["latin"],
   weight: ["400", "700"],
   style: ["normal", "italic"],
   variable: "--font-lato",
+  preload: false,
 })
 const merriweather = Merriweather({
   subsets: ["latin"],
   weight: ["400", "700"],
   style: ["normal", "italic"],
   variable: "--font-merriweather",
+  preload: false,
 })
 const libreBaskerville = Libre_Baskerville({
   subsets: ["latin"],
   weight: ["400", "700"],
   style: ["normal", "italic"],
   variable: "--font-libre-baskerville",
+  preload: false,
 })
 
 const CLASES_FUENTES = [
+  bricolage.variable,
+  newsreader.variable,
   inter.variable,
   roboto.variable,
   lato.variable,
@@ -49,7 +76,7 @@ const CLASES_FUENTES = [
 
 const TITLE = "Curriculum Vitae Gratis Chile 2026 | Crear CV en PDF"
 const DESCRIPTION =
-  "Crea tu curriculum vitae gratis en Chile. Usa plantillas CV profesionales, formato Harvard o ATS, personaliza tu CV y descargalo en PDF sin registro."
+  "Crea tu curriculum vitae gratis en Chile. Usa plantillas CV profesionales, formato Harvard o ATS, personaliza tu CV y descárgalo en PDF sin registro."
 
 const ORGANIZATION_JSON_LD = {
   "@context": "https://schema.org",
@@ -70,15 +97,34 @@ const WEBSITE_JSON_LD = {
 const SOFTWARE_JSON_LD = {
   "@context": "https://schema.org",
   "@id": `${SITE_URL}/#app`,
-  "@type": "SoftwareApplication",
+  "@type": ["SoftwareApplication", "WebApplication"],
   name: "Curriculum Gratis",
   url: SITE_URL,
   image: LOGO_URL,
   applicationCategory: "BusinessApplication",
   operatingSystem: "Web",
   offers: { "@type": "Offer", price: "0", priceCurrency: "CLP" },
+  featureList: [
+    "Crear curriculum vitae gratis",
+    "Crear CV gratis en Chile",
+    "7 plantillas profesionales",
+    "Formato Harvard y plantillas ATS",
+    "7 colores personalizables",
+    "Descarga en PDF",
+    "Sin registro ni cuenta",
+    "Datos guardados en tu navegador",
+  ],
   inLanguage: "es-CL",
-  description: DESCRIPTION,
+  description:
+    "Creador de curriculum vitae gratis para Chile. Crea tu CV 2026 con plantillas profesionales, formato Harvard, opciones ATS y descarga en PDF sin registro.",
+}
+
+export const viewport: Viewport = {
+  viewportFit: "cover",
+  themeColor: [
+    { media: "(prefers-color-scheme: light)", color: "oklch(98.4% .005 40)" },
+    { media: "(prefers-color-scheme: dark)", color: "oklch(17.5% .03 275)" },
+  ],
 }
 
 export const metadata: Metadata = {

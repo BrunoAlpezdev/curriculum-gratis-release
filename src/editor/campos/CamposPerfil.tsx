@@ -13,7 +13,7 @@ import { useUsageLimits } from "@/lib/use-usage-limits"
 
 export const CONSEJOS_PERFIL = [
   "Máximo 3-4 líneas: quién eres, cuántos años de experiencia tienes y cuál es tu especialidad.",
-  "Nada de 'soy una persona proactiva con ganas de aprender' — eso lo escribe todo el mundo y no dice nada.",
+  "Nada de 'soy una persona proactiva con ganas de aprender': eso lo escribe todo el mundo y no dice nada.",
   "Personalízalo para cada oferta laboral. Uno genérico para todos los trabajos no funciona.",
   "Empieza con tu título + años de experiencia: 'Desarrollador fullstack con 5 años de experiencia en...'",
 ]

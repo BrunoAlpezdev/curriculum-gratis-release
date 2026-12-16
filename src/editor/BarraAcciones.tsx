@@ -271,6 +271,11 @@ export function BarraAcciones({ modo }: BarraAccionesProps) {
     }
   }
 
+  function verEjemplo() {
+    setMenuAbierto(false)
+    setEjemploAbierto(true)
+  }
+
   function reiniciar() {
     setMenuAbierto(false)
     setConfirmacionPendiente({
@@ -298,6 +303,8 @@ export function BarraAcciones({ modo }: BarraAccionesProps) {
   }
 
   const opcionesMenu: { icono: React.ReactNode; etiqueta: string; onClick: () => void }[] = [
+    { icono: <EyeIcon size={16} />, etiqueta: "Ver un CV de ejemplo", onClick: verEjemplo },
+    { icono: <PencilSimpleIcon size={16} />, etiqueta: "Renombrar documento", onClick: abrirRenombrar },
     { icono: <FileArrowDownIcon size={16} />, etiqueta: "Exportar JSON", onClick: exportar },
     { icono: <FileArrowDownIcon size={16} />, etiqueta: "Exportar TXT", onClick: () => exportarFormatoTexto("txt") },
     { icono: <FileArrowDownIcon size={16} />, etiqueta: "Exportar Markdown", onClick: () => exportarFormatoTexto("md") },
@@ -312,7 +319,7 @@ export function BarraAcciones({ modo }: BarraAccionesProps) {
   ]
 
   return (
-    <Surface data-no-print variant="toolbar" className="flex items-center justify-between px-3 py-2.5 md:px-4">
+    <Surface data-no-print variant="toolbar" className="relative flex items-center justify-between px-3 py-2.5 md:px-4">
       <div className="flex items-center gap-1.5 min-w-0">
         <Link
           href="/"
@@ -324,7 +331,7 @@ export function BarraAcciones({ modo }: BarraAccionesProps) {
         <Text
           as="h1"
           variant="strong"
-          className="text-base font-extrabold truncate cursor-default select-none"
+          className="truncate font-display text-base font-bold tracking-tight cursor-default select-none"
           onClick={handleTapTitulo}
         >
           <span className="md:hidden">CV Gratis</span>
@@ -335,7 +342,7 @@ export function BarraAcciones({ modo }: BarraAccionesProps) {
           type="button"
           onClick={abrirRenombrar}
           title="Renombrar documento"
-          className="hidden md:inline-flex items-center gap-1 min-w-0 max-w-[220px] rounded px-1 py-0.5 text-xs text-text-muted transition-colors hover:text-text-strong"
+          className="hidden md:inline-flex items-center gap-1 min-w-0 max-w-[220px] rounded-lg px-2 py-1 text-sm text-text-muted transition-colors hover:text-text-main"
         >
           <span className="truncate">{nombreActivo}</span>
           <PencilSimpleIcon size={12} className="shrink-0" />
@@ -347,9 +354,6 @@ export function BarraAcciones({ modo }: BarraAccionesProps) {
         <Button variant="ghost" size="sm" className="hidden md:inline-flex" onClick={() => setEjemploAbierto(true)}>
           <EyeIcon size={16} />
           Ver ejemplo
-        </Button>
-        <Button variant="ghost" size="icon" className="md:hidden" onClick={() => setEjemploAbierto(true)} title="Ver ejemplo">
-          <EyeIcon size={16} />
         </Button>
         <Button
           variant="ghost"
@@ -365,7 +369,7 @@ export function BarraAcciones({ modo }: BarraAccionesProps) {
         </Button>
         <AuthActions compact />
 
-        <div ref={menuRef} className="relative">
+        <div ref={menuRef} className="md:relative">
           <Button
             ref={botonMenuRef}
             variant="ghost"
@@ -384,7 +388,7 @@ export function BarraAcciones({ modo }: BarraAccionesProps) {
               id={menuId}
               role="menu"
               onKeyDown={handleTeclaMenu}
-              className="absolute right-0 top-full mt-1 z-50 min-w-[260px] py-1"
+              className="absolute right-3 top-full z-50 mt-1 max-h-[calc(100dvh-80px)] min-w-[270px] overflow-y-auto p-1.5 md:right-0"
             >
               {opcionesMenu.map((opcion, i) => (
                 <Button
@@ -397,7 +401,7 @@ export function BarraAcciones({ modo }: BarraAccionesProps) {
                   onClick={opcion.onClick}
                   variant="menu"
                   size="none"
-                  className="whitespace-nowrap px-3 py-2 text-sm"
+                  className="min-h-11 gap-3 whitespace-nowrap rounded-lg px-3 text-[15px]"
                 >
                   {opcion.icono}
                   {opcion.etiqueta}

@@ -255,7 +255,7 @@ export function PlantillaColorido({ datos, personalizacion }: Props) {
         </div>
       </div>
     ),
-    destacadas: <SeccionesDestacadas datos={datos} color={color} estilo="colorido" />,
+    destacadas: <SeccionesDestacadas key="destacadas" datos={datos} color={color} estilo="colorido" />,
   }
 
   return (

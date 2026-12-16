@@ -214,7 +214,7 @@ export function PlantillaClasico({ datos, personalizacion }: Props) {
         </div>
       </div>
     ),
-    destacadas: <SeccionesDestacadas datos={datos} color={color} estilo="clasico" />,
+    destacadas: <SeccionesDestacadas key="destacadas" datos={datos} color={color} estilo="clasico" />,
   }
 
   return (

@@ -44,7 +44,7 @@ const ESTILO_NIVEL: Record<
 }
 
 function mensajePuntaje(puntaje: number): string {
-  if (puntaje >= 80) return "Tu CV esta bien encaminado. Quedan ajustes finos antes de descargar."
+  if (puntaje >= 80) return "Tu CV está bien encaminado. Quedan ajustes finos antes de descargar."
   if (puntaje >= 50) return "Tu CV tiene una base útil, pero todavía hay mejoras importantes."
   return "Completa los puntos urgentes antes de usar este CV para postular."
 }
@@ -63,7 +63,7 @@ export function CamposCalidadCv() {
             <Text as="p" variant="label">
               Puntaje estimado
             </Text>
-            <Text as="p" variant="strong" className="mt-1 text-3xl font-extrabold text-action-strong">
+            <Text as="p" variant="strong" className="mt-1 font-display text-4xl font-bold tabular-nums text-action-strong">
               {resultado.puntaje}%
             </Text>
           </div>
@@ -76,9 +76,9 @@ export function CamposCalidadCv() {
             </Text>
           </div>
         </div>
-        <div className="mt-3 h-2 overflow-hidden bg-border-subtle">
+        <div className="mt-3 h-2 overflow-hidden rounded-full bg-border-subtle">
           <div
-            className="h-full bg-action-primary transition-all"
+            className="h-full rounded-full bg-action-primary transition-all"
             style={{ width: `${resultado.puntaje}%` }}
           />
         </div>
@@ -93,7 +93,7 @@ export function CamposCalidadCv() {
           return (
             <div
               key={revision.id}
-              className={`flex items-start gap-2 border px-3 py-2.5 ${estilo.borde}`}
+              className={`flex items-start gap-2 rounded-xl border px-3 py-3 ${estilo.borde}`}
             >
               <span className="mt-0.5 shrink-0 text-text-muted">{estilo.icono}</span>
               <div className="min-w-0 flex-1">

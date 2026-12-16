@@ -198,7 +198,7 @@ export function PlantillaCompacto({ datos, personalizacion }: Props) {
         </div>
       </div>
     ),
-    destacadas: <SeccionesDestacadas datos={datos} color={color} estilo="compacto" />,
+    destacadas: <SeccionesDestacadas key="destacadas" datos={datos} color={color} estilo="compacto" />,
   }
 
   const contactos: { icono: React.ReactNode; texto: string; url?: string }[] = []

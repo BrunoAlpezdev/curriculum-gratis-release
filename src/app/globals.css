@@ -3,29 +3,32 @@
 @custom-variant dark (&:where(.dark, .dark *));
 
 :root {
-  /* Las variables --font-* las define next/font vía clases en <html> (layout.tsx). */
-  /* Design system: papel calido, tinta suave y acento institucional. */
-  --ds-paper: #f3eddf;
-  --ds-surface: #fbf7ec;
-  --ds-surface-muted: #ebe1cf;
-  --ds-ink: #24211c;
-  --ds-ink-muted: #635a4a;
-  --ds-line: #b9ad98;
-  --ds-line-strong: #5b5142;
-  --ds-accent: #8a4b2a;
-  --ds-accent-strong: #65351f;
-  --ds-accent-soft: #ead5c5;
-  --ds-danger: #b91c1c;
-  --ds-danger-strong: #991b1b;
-  --ds-danger-soft: #fee2e2;
-  --ds-danger-text: #991b1b;
-  --ds-danger-line: #fca5a5;
-  --ds-success: #059669;
-  --ds-success-soft: #d1fae5;
-  --ds-success-text: #065f46;
-  --ds-success-line: #6ee7b7;
-  --ds-warning: #d97706;
-  --ds-warning-soft: #fef3c7;
+  color-scheme: light;
+  /* Las variables --font-* las define next/font via clases en <html> (layout.tsx). */
+  /* Design system: papel claro, tinta azul noche y acento arcilla del norte. */
+  --ds-paper: oklch(98.4% .005 40);
+  --ds-surface: oklch(100% 0 0);
+  --ds-surface-muted: oklch(95.6% .011 40);
+  --ds-ink: oklch(24% .05 275);
+  --ds-ink-muted: oklch(46% .035 275);
+  --ds-line: oklch(89% .012 275);
+  --ds-line-strong: oklch(62% .035 275);
+  --ds-accent: oklch(53% .145 40);
+  --ds-accent-hover: oklch(47% .135 40);
+  --ds-accent-fg: oklch(99% .005 40);
+  --ds-accent-strong: oklch(47% .135 40);
+  --ds-accent-soft: oklch(95% .028 45);
+  --ds-danger: oklch(52% .19 27);
+  --ds-danger-strong: oklch(45% .17 27);
+  --ds-danger-soft: oklch(95% .03 20);
+  --ds-danger-text: oklch(44% .16 27);
+  --ds-danger-line: oklch(82% .09 22);
+  --ds-success: oklch(52% .12 158);
+  --ds-success-soft: oklch(95% .045 160);
+  --ds-success-text: oklch(40% .09 160);
+  --ds-success-line: oklch(82% .09 160);
+  --ds-warning: oklch(57% .13 65);
+  --ds-warning-soft: oklch(95% .06 85);
   --background: var(--ds-paper);
   --foreground: var(--ds-ink);
   --app-bg: var(--ds-paper);
@@ -36,8 +39,8 @@
   --border-subtle: var(--ds-line);
   --border-strong: var(--ds-line-strong);
   --action-primary: var(--ds-accent);
-  --action-primary-hover: var(--ds-accent-strong);
-  --action-primary-fg: var(--ds-surface);
+  --action-primary-hover: var(--ds-accent-hover);
+  --action-primary-fg: var(--ds-accent-fg);
   --action-strong: var(--ds-accent-strong);
   --action-soft: var(--ds-accent-soft);
   --danger: var(--ds-danger);
@@ -53,56 +56,43 @@
   --warning-soft: var(--ds-warning-soft);
 }
 
+/* .dark vive en <html>, el mismo elemento que :root: basta cambiar los --ds-*. */
 .dark {
-  --ds-paper: #201d19;
-  --ds-surface: #2a261f;
-  --ds-surface-muted: #342f26;
-  --ds-ink: #efe6d3;
-  --ds-ink-muted: #c6bba7;
-  --ds-line: #6f6250;
-  --ds-line-strong: #b8a98f;
-  --ds-accent: #d28a56;
-  --ds-accent-strong: #efb178;
-  --ds-accent-soft: #4b3528;
-  --ds-danger: #ef4444;
-  --ds-danger-strong: #f87171;
-  --ds-danger-soft: #4c1d1d;
-  --ds-danger-text: #fecaca;
-  --ds-danger-line: #b91c1c;
-  --ds-success: #34d399;
-  --ds-success-soft: #123a2b;
-  --ds-success-text: #bbf7d0;
-  --ds-success-line: #047857;
-  --ds-warning: #f59e0b;
-  --ds-warning-soft: #422b0b;
-  --background: var(--ds-paper);
-  --foreground: var(--ds-ink);
-  --app-bg: var(--ds-paper);
-  --panel-bg: var(--ds-surface);
-  --panel-muted-bg: var(--ds-surface-muted);
-  --text-main: var(--ds-ink);
-  --text-muted: var(--ds-ink-muted);
-  --border-subtle: var(--ds-line);
-  --border-strong: var(--ds-line-strong);
-  --action-primary: var(--ds-accent);
-  --action-primary-hover: var(--ds-accent-strong);
-  --action-primary-fg: var(--ds-paper);
-  --action-strong: var(--ds-accent-strong);
-  --action-soft: var(--ds-accent-soft);
-  --danger: var(--ds-danger);
-  --danger-hover: var(--ds-danger-strong);
-  --danger-soft: var(--ds-danger-soft);
-  --danger-text: var(--ds-danger-text);
-  --danger-line: var(--ds-danger-line);
-  --success: var(--ds-success);
-  --success-soft: var(--ds-success-soft);
-  --success-text: var(--ds-success-text);
-  --success-line: var(--ds-success-line);
-  --warning: var(--ds-warning);
-  --warning-soft: var(--ds-warning-soft);
+  color-scheme: dark;
+  --ds-paper: oklch(17.5% .03 275);
+  --ds-surface: oklch(23% .035 275);
+  --ds-surface-muted: oklch(20.5% .033 275);
+  --ds-ink: oklch(95% .01 60);
+  --ds-ink-muted: oklch(75% .02 275);
+  --ds-line: oklch(33% .035 275);
+  --ds-line-strong: oklch(58% .035 275);
+  --ds-accent: oklch(70% .135 45);
+  --ds-accent-hover: oklch(75% .13 48);
+  --ds-accent-fg: oklch(18% .03 40);
+  --ds-accent-strong: oklch(77% .12 48);
+  --ds-accent-soft: oklch(30% .05 40);
+  --ds-danger: oklch(68% .18 25);
+  --ds-danger-strong: oklch(74% .15 24);
+  --ds-danger-soft: oklch(28% .07 22);
+  --ds-danger-text: oklch(88% .06 20);
+  --ds-danger-line: oklch(48% .14 25);
+  --ds-success: oklch(76% .14 160);
+  --ds-success-soft: oklch(29% .05 162);
+  --ds-success-text: oklch(90% .07 160);
+  --ds-success-line: oklch(47% .09 160);
+  --ds-warning: oklch(79% .14 75);
+  --ds-warning-soft: oklch(31% .05 70);
 }
 
 @theme inline {
+  --font-display: var(--font-bricolage);
+  --font-noche: var(--font-newsreader);
+  /* Los CV solo usan rounded, -sm, -lg y -full: estos tres son del sitio. */
+  --radius-xl: 14px;
+  --radius-2xl: 18px;
+  --radius-3xl: 22px;
+  --shadow-hoja: 0 1px 2px oklch(20% .04 275 / .08), 0 24px 48px -24px oklch(20% .06 275 / .4);
+  --ease-suave: cubic-bezier(.23, 1, .32, 1);
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --color-app-bg: var(--app-bg);
@@ -134,7 +124,37 @@ body {
   background: var(--background);
   color: var(--foreground);
   font-family: var(--font-inter);
+  -webkit-tap-highlight-color: transparent;
+  /* viewport-fit=cover: en horizontal el contenido no queda bajo el notch. */
+  padding-inline: env(safe-area-inset-left) env(safe-area-inset-right);
 }
+
+/* Acordeon de preguntas (PreguntasFrecuentes). Nativo: <details name>. */
+.acordeon { interpolate-size: allow-keywords; }
+.acordeon summary::-webkit-details-marker { display: none; }
+.acordeon::details-content {
+  block-size: 0;
+  overflow: clip;
+  transition: block-size .35s var(--ease-suave), content-visibility .35s allow-discrete;
+}
+.acordeon[open]::details-content { block-size: auto; }
+
+/* Menu del encabezado (popover nativo). */
+.menu-sitio {
+  opacity: 0;
+  translate: 0 -8px;
+  transition: opacity .15s ease, translate .15s var(--ease-suave), display .15s allow-discrete, overlay .15s allow-discrete;
+}
+.menu-sitio:popover-open { opacity: 1; translate: none; transition-duration: .22s; }
+@starting-style { .menu-sitio:popover-open { opacity: 0; translate: 0 -8px; } }
+header:has(.menu-sitio:popover-open) .linea-1 { transform: translateY(4px) rotate(45deg); }
+header:has(.menu-sitio:popover-open) .linea-2 { transform: translateY(-4px) rotate(-45deg); }
+
+@media (prefers-reduced-motion: reduce) {
+  .acordeon::details-content, .menu-sitio { transition-duration: 0s; }
+}
+
+html { scroll-padding-top: 80px; }
 
 @keyframes tip-wiggle {
   0%, 100% { transform: rotate(0deg); }
@@ -149,14 +169,14 @@ body {
   transform-origin: bottom center;
 }
 
-/* Backdrop de los <dialog> nativos (DialogoModal). Usa el mismo tono que la
-   Surface variant="overlay": tinta al 65% con blur. */
+/* Backdrop de los <dialog> nativos (DialogoModal). Tinta fija, no un token:
+   con --text-main el fondo se volvia blanquecino en tema oscuro. */
 dialog::backdrop {
-  background-color: color-mix(in srgb, var(--text-main) 65%, transparent);
+  background-color: oklch(15% .04 275 / .62);
   backdrop-filter: blur(4px);
 }
 
-/* Print styles — solo muestra el CV */
+/* Print styles: solo muestra el CV */
 @media print {
   body {
     background: white !important;

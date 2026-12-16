@@ -45,8 +45,8 @@ export function DialogEjemploCv({ abierto, onCerrar }: Props) {
       className="items-stretch"
     >
       <Surface
-        variant="panel"
-        className="flex h-dvh w-full flex-col border-0 shadow-2xl md:h-[calc(100dvh-3rem)] md:max-w-3xl"
+        variant="dialogo"
+        className="flex h-dvh flex-col rounded-none md:h-[calc(100dvh-3rem)] md:max-w-3xl"
       >
         <div className="flex items-center justify-between border-b border-border-subtle px-4 py-3">
           <div className="min-w-0">
@@ -54,7 +54,7 @@ export function DialogEjemploCv({ abierto, onCerrar }: Props) {
               CV de ejemplo
             </Text>
             <Text variant="caption" className="truncate text-[11px]">
-              Inspirate con este modelo. Tus datos no se modificaran.
+              Inspírate con este modelo. Tus datos no se modifican.
             </Text>
           </div>
           <div className="flex items-center gap-1 shrink-0">
@@ -86,7 +86,7 @@ export function DialogEjemploCv({ abierto, onCerrar }: Props) {
         <Surface variant="preview" className="relative flex-1 min-h-0">
           <div className="flex h-full flex-col items-center justify-center gap-4 p-6 text-center md:hidden">
             <Surface variant="panel" className="max-w-xs p-5">
-              <Text as="h3" variant="strong" className="text-base font-extrabold">Ver CV de ejemplo</Text>
+              <Text as="h3" variant="cardTitle">Ver CV de ejemplo</Text>
               <Text variant="small" className="mt-2 leading-6">
                 En celular el visor PDF del navegador puede fallar o verse cortado. Es mejor abrirlo en una pestaña nueva o descargarlo.
               </Text>
@@ -144,7 +144,7 @@ export function DialogEjemploCv({ abierto, onCerrar }: Props) {
             </Button>
           </Surface>
           {/* Fallback para navegadores mobile que no embeben PDF.
-              Se ve solo si el iframe queda en blanco — el usuario puede tocar
+              Se ve solo si el iframe queda en blanco: el usuario puede tocar
               el boton "Abrir" del header para verlo en pestaña nueva. */}
         </Surface>
       </Surface>
